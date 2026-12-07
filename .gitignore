@@ -1,0 +1,10 @@
+.env
+data/
+notes/
+eval/results/
+eval/eval_set.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store

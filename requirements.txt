@@ -1,0 +1,25 @@
+# Web
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7
+pydantic-settings>=2.3
+
+# LangChain + RAG
+langchain-core>=0.3
+langchain-community>=0.3
+langchain-text-splitters>=0.3
+langchain-huggingface>=0.1
+langchain-chroma>=0.2
+langchain-google-genai>=2.0
+langchain-openai>=0.2
+sentence-transformers>=3.0
+chromadb>=0.5
+faiss-cpu>=1.8
+pypdf>=4.2
+numpy>=1.26
+
+# chromadb pulls in OpenTelemetry. OpenTelemetry 1.46 changed get_logger() and
+# breaks recent FastAPI versions' built-in telemetry, so keep it below 1.46.
+opentelemetry-api<1.46
+opentelemetry-sdk<1.46

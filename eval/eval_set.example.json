@@ -1,0 +1,20 @@
+[
+  {
+    "question": "What is the difference between a crisp set and a fuzzy set?",
+    "ground_truth": "In a crisp set an element either belongs (membership 1) or does not (0). In a fuzzy set an element has a degree of membership anywhere between 0 and 1.",
+    "source": "soft_computing_module2.pdf",
+    "pages": [4, 5]
+  },
+  {
+    "question": "What are the three main genetic operators in a genetic algorithm?",
+    "ground_truth": "Selection, crossover and mutation.",
+    "source": "soft_computing_module2.pdf",
+    "pages": [21]
+  },
+  {
+    "question": "What does the Gas fee pay for in Ethereum?",
+    "ground_truth": "Gas is the unit of computational work in the EVM; the gas fee (gas used times gas price) pays miners/validators for executing a transaction or smart contract.",
+    "source": "blockchain_module3.pdf",
+    "pages": [12, 13]
+  }
+]

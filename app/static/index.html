@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StudyRAG · Chat with your lecture notes</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<aside id="sidebar">
+  <div class="brand">📚 StudyRAG</div>
+
+  <section>
+    <h3>Your notes</h3>
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept="application/pdf" multiple hidden />
+      <span>Drop PDFs here or <u>browse</u></span>
+    </label>
+    <div id="uploadStatus" class="muted small"></div>
+    <ul id="docs" class="docs"></ul>
+    <div class="muted small">Tick documents to limit answers to them. None ticked = search all.</div>
+  </section>
+
+  <section>
+    <h3>Settings</h3>
+    <label class="row">Vector store
+      <select id="backend"></select>
+    </label>
+    <label class="row">Top-k chunks
+      <input id="topk" type="number" min="1" max="20" />
+    </label>
+  </section>
+
+  <section>
+    <h3>Chats <button id="newChat" class="link">+ new</button></h3>
+    <ul id="sessions" class="sessions"></ul>
+  </section>
+</aside>
+
+<main>
+  <nav class="tabs">
+    <button data-tab="chat" class="active">💬 Chat</button>
+    <button data-tab="quiz">📝 Quiz</button>
+    <button data-tab="cards">🃏 Flashcards</button>
+    <button data-tab="compare">⚖️ Compare stores</button>
+  </nav>
+
+  <!-- CHAT -->
+  <section id="tab-chat" class="tab active">
+    <div id="messages" class="messages">
+      <div class="empty">Upload your lecture PDFs on the left, then ask anything.<br/>
+        <span class="muted">e.g. “Explain the Hough transform with an example” · “What is a smart contract?”</span></div>
+    </div>
+    <form id="chatForm" class="composer">
+      <textarea id="question" rows="1" placeholder="Ask about your notes…" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="tab-quiz" class="tab">
+    <form class="toolbar" id="quizForm">
+      <input id="quizTopic" placeholder="Topic (optional), e.g. fuzzy membership functions" />
+      <input id="quizN" type="number" min="1" max="20" value="5" />
+      <button type="submit">Generate quiz</button>
+    </form>
+    <div id="quiz" class="quiz"></div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section id="tab-cards" class="tab">
+    <form class="toolbar" id="cardsForm">
+      <input id="cardsTopic" placeholder="Topic (optional)" />
+      <input id="cardsN" type="number" min="1" max="20" value="10" />
+      <button type="submit">Generate flashcards</button>
+    </form>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="tab-compare" class="tab">
+    <form class="toolbar" id="compareForm">
+      <input id="compareQ" placeholder="Type a query to retrieve from both stores" required />
+      <button type="submit">Compare</button>
+    </form>
+    <div id="compare" class="compare"></div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

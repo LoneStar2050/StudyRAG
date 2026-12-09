@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     data_dir: Path = Path("data")
     max_upload_mb: int = 25
 
+    # Load the embedding model and default index in a background thread at
+    # startup. Off: they load on the first request that needs them.
+    warm_up: bool = True
+
     @property
     def backends(self) -> list[str]:
         return [b.strip().lower() for b in self.vector_backends.split(",") if b.strip()]

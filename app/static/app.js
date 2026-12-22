@@ -5,8 +5,15 @@ const state = { sessionId: null, docs: [], selected: new Set(), config: null };
 async function api(path, opts = {}) {
   const res = await fetch(path, opts);
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(body.detail || `Request failed (${res.status})`);
+  if (!res.ok) throw new Error(errorText(body.detail) || `Request failed (${res.status})`);
   return body;
+}
+// FastAPI validation errors (422) send detail as a list of objects, not a string.
+function errorText(detail) {
+  if (!detail) return "";
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) return detail.map((d) => `${(d.loc || []).slice(1).join(".")}: ${d.msg}`).join("; ");
+  return JSON.stringify(detail);
 }
 const postJSON = (path, data) =>
   api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
@@ -137,7 +144,7 @@ $("#chatForm").addEventListener("submit", async (e) => {
   addMessage("user", q);
   const thinking = addMessage("assistant", "Searching your notes…");
   thinking.classList.add("thinking");
-  const btn = e.submitter; btn.disabled = true;
+  const btn = e.submitter || e.currentTarget.querySelector("button[type=submit]"); btn.disabled = true;
   try {
     const r = await postJSON("/api/chat", { question: q, session_id: state.sessionId, ...opts() });
     thinking.remove();
@@ -156,7 +163,7 @@ $("#question").addEventListener("keydown", (e) => {
 // ---------- quiz ----------
 $("#quizForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const btn = e.submitter; btn.disabled = true;
+  const btn = e.submitter || e.currentTarget.querySelector("button[type=submit]"); btn.disabled = true;
   $("#quiz").innerHTML = `<p class="muted">Writing questions from your notes…</p>`;
   try {
     const quiz = await postJSON("/api/quiz", { topic: $("#quizTopic").value || null, n: Number($("#quizN").value), ...opts() });
@@ -187,7 +194,7 @@ $("#quizForm").addEventListener("submit", async (e) => {
 // ---------- flashcards ----------
 $("#cardsForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const btn = e.submitter; btn.disabled = true;
+  const btn = e.submitter || e.currentTarget.querySelector("button[type=submit]"); btn.disabled = true;
   $("#cards").innerHTML = `<p class="muted">Making flashcards…</p>`;
   try {
     const deck = await postJSON("/api/flashcards", { topic: $("#cardsTopic").value || null, n: Number($("#cardsN").value), ...opts() });
